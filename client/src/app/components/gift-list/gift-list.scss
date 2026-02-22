@@ -1,0 +1,156 @@
+
+::ng-deep .p-toast .p-toast-message , .p-toast-detail {
+    background: #eef0ff87; /* הכחול הכהה שלך */
+    color: rgb(4, 22, 93);
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    .p-toast-message-icon, .p-toast-icon-close {
+        color: #c9cad0; /* כחול בהיר יותר */
+    }
+    
+    .p-toast-summary {
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+}
+
+/* עיצוב רספונסיבי למובייל */
+// @media screen and (max-width: 450px) {
+//     ::ng-deep .basket-side-dialog {
+//         width: 100% !important;
+//     }
+// }
+/* גריד כרטיסים */
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+.p-button{
+
+  background-color: #1a1f4b !important;
+}
+/* כרטיסים */
+.gift-card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gift-card:hover {
+  
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* קטגוריה */
+.gift-card .category-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #6b21a8;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-bottom-left-radius: 0.5rem;
+}
+
+/* תמונה */
+.gift-card img {
+  height: 260px;
+  width: 100%;
+  // object-fit: contain;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* תיאור */
+.gift-card .gift-info {
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
+
+.gift-card .gift-info .gift-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #4f46e5;
+  margin-bottom: 0.25rem;
+}
+
+.gift-card .gift-info .donor-name {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.gift-card .gift-info .gift-price {
+  color: #515488;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+// /* כפתורים מנהל */
+// .gift-card .manager-buttons {
+//   display: flex;
+//   justify-content: center;
+//   gap: 0.5rem;
+//   padding: 0.5rem 1rem;
+// }
+
+.gift-card .manager-buttons button {
+  background-color: #515488;
+  border-radius: 50px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* כפתורי לקוח */
+.gift-card .client-button {
+  width: 90%;
+  margin: 0.5rem auto 1rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+}
+
+/* חיפוש */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+}
+
+/* כותרת עמוד */
+h2.text-primary {
+  font-size: 1.75rem;
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* התאמה ל-navbar */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f9fafb;
+}
+
+/* מצב כרטיס נעול */
+.gift-card.locked {
+  opacity: 0.85;
+}

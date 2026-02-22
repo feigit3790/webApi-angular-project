@@ -1,0 +1,48 @@
+<p-toast></p-toast>
+<div class="login-page">
+  <div class="login-card fade-in">
+    <div class="login-header">
+      <i class="pi pi-shield login-icon"></i>
+      <h2>התחברות</h2>
+      <span>שמחים לראות אותך שוב</span>
+    </div>
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+      <div class="field">
+        <span class="p-float-label">
+          <input pInputText id="userName" formControlName="userName" class="w-full"
+            [class.invalid]="loginForm.get('userName')?.invalid && loginForm.get('userName')?.touched" />
+          <label for="userName">שם משתמש</label>
+        </span>
+        <small *ngIf="loginForm.get('userName')?.invalid && loginForm.get('userName')?.touched" class="error-msg">
+          <i class="pi pi-exclamation-circle"></i>
+          חובה להזין שם משתמש
+        </small>
+      </div>
+      <div class="field">
+        <span class="p-float-label">
+          <p-password inputId="Password" formControlName="Password" [toggleMask]="true" [feedback]="false"
+            styleClass="w-full"
+            [inputStyleClass]="(loginForm.get('Password')?.invalid && loginForm.get('Password')?.touched) ? 'invalid' : ''">
+          </p-password>
+          <label for="Password">סיסמה</label>
+        </span>
+
+        <small *ngIf="loginForm.get('Password')?.hasError('required') && loginForm.get('Password')?.touched"
+          class="error-msg">
+          <i class="pi pi-exclamation-circle"></i>
+          חובה להזין סיסמה
+        </small>
+
+        <small *ngIf="loginForm.get('Password')?.hasError('minlength') && loginForm.get('Password')?.dirty"
+          class="error-msg">
+          <i class="pi pi-exclamation-circle"></i>
+          לפחות 6 תווים
+        </small>
+      </div>
+      <p-button label="התחבר" icon="pi pi-sign-in" type="submit" styleClass="main-btn w-full"
+        [disabled]="loginForm.invalid">
+      </p-button>
+      <button (click)="goToRegister()" class="register-link">עדיין אין חשבון? הרשמה</button>
+    </form>
+  </div>
+</div>

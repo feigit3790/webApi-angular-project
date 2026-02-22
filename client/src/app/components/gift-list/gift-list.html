@@ -1,0 +1,111 @@
+<div class="p-4">
+  <p-toast position="top-center"></p-toast>
+
+  <!-- כותרת + כפתור הוספה -->
+  @if(role === 'manager') {
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2 class="m-0 text-primary text-2xl font-bold">ניהול הגרלות ומתנות</h2>
+    <p-button label="הוספת מתנה" icon="pi pi-plus" severity="success"
+      [style]="{'background-color': '#1a1f4b', 'border-color': '#1a1f4b'}" (onClick)="add()"></p-button>
+  </div>
+  }
+
+  <!-- חיפוש -->
+  <div class="search-container">
+    <button pButton label="🔍" class="search-button" (click)="search()" style="background-color: #1a1f4b;"></button>
+    <span class="p-float-label">
+      <input pInputText id="gName" [(ngModel)]="giftName" class="search-input" />
+      <label for="gName">שם מתנה</label>
+    </span>
+  </div>
+
+  <!-- גריד מתנות -->
+  <div class="gifts-grid">
+    @for(t of list$ | async; track t.id) {
+    <p-card class="gift-card shadow-3 relative overflow-hidden">
+      <div class="category-label">{{ t.category }}</div>
+      <div class="text-center image-container">
+        <img [src]="t.image + '.jpg'" alt="gift" />
+      </div>
+      <div class="text-center gift-info">
+        <div class="gift-name truncate">{{ t.name }}</div>
+        <div class="donor-name mt-1">תורם: {{ t.donorName }}</div>
+        <div class="gift-price mt-1">₪ {{ t.price }}</div>
+      </div>
+
+      <!-- כפתורי מנהל -->
+      @if(role === 'manager') {
+      <div class="manager-buttons">
+        <p-button label="🗑️" variant="text" severity="danger" (click)="deleteGift(t)" />
+        <p-button label="✏️" variant="text" severity="info" (click)="updateGift(t.id)" />
+      </div>
+      }
+
+      <!-- כפתורי לקוח -->
+      @if(!t.isLocked && role === 'client') {
+      <button pButton label="הוספת כרטיס " icon="pi pi-shopping-cart" class="client-button"
+        style="background-color: #515488;" (click)="addGiftToBasket(t); showBasketDialog = true;"></button>
+      }
+
+      @if(!t.isLocked && role === 'manager') {
+      <button pButton label="הגרל" icon="pi pi-star" class="client-button" style="background-color: rgb(77, 162, 201);"
+        (click)="drawLottery(t.id)"></button>
+      } @else if(t.isLocked) {
+      <button pButton label="צפה בזוכים" icon="pi pi-users" class="client-button" style="background-color: #515488;"
+        (click)="showWinnersInDialog(t.id, t.name)"></button>
+      <p class="text-center mt-2 text-danger">מתנה זו הוגרלה</p>
+      }
+    </p-card>
+    }
+  </div>
+</div>
+
+<!-- דיאלוג זוכים -->
+<p-dialog header="זוכים במתנה: {{ currentGiftName }}" [(visible)]="displayWinnersDialog" [modal]="true"
+  [draggable]="false" [resizable]="false" [style]="{width:'380px'}">
+  <div class="p-2">
+    @if(currentWinners && currentWinners.length > 0) {
+    <ul class="list-none p-0 m-0">
+      @for(winner of currentWinners; track winner) {
+      <li class="p-3 border-bottom-1 surface-border flex align-items-center">
+        <i class="pi pi-user mr-2 text-primary"></i>
+        <span class="font-medium">{{ winner }}</span>
+      </li>
+      }
+    </ul>
+    } @else {
+    <div class="text-center p-4 text-600 italic">טרם נקבעו זוכים או חלה שגיאה בטעינה.</div>
+    }
+  </div>
+</p-dialog>
+
+@if(isEditMode) {
+<app-add-gift [id]="selectedId" (closeEdit)="handleClose($event)"></app-add-gift>
+}
+
+<!-- @if(role === 'client') {
+<p-dialog 
+    [(visible)]="showBasketDialog" 
+    [modal]="true" 
+    [dismissableMask]="true" 
+    [closable]="true" 
+    [draggable]="false" 
+    [resizable]="false" 
+    position="right" 
+    styleClass="basket-side-dialog"
+    [showHeader]="false">
+
+    <div class="basket-container">
+        <div class="flex justify-content-between align-items-center p-3 border-bottom-1 surface-border">
+             <span class="font-bold text-xl">סל הקניות שלך</span>
+             <button pButton icon="pi pi-times" (click)="showBasketDialog = false" class="p-button-rounded p-button-text p-button-plain"></button>
+        </div>
+
+        <div class="p-3">
+            <app-basket-comp [userId]="userId"></app-basket-comp>
+        </div>
+    </div>
+
+</p-dialog>
+
+} -->
